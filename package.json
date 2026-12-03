@@ -9,7 +9,7 @@
   },
   "scripts": {
     "scan": "node src/cli.js",
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test test/checks.test.js test/demo-site.test.js",
     "demo": "node examples/demo-site/server.js"
   },
   "engines": {
