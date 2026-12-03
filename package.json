@@ -1,0 +1,43 @@
+{
+  "name": "gdpr-compliance-agent",
+  "version": "1.0.0",
+  "description": "Scan a website for GDPR & ePrivacy compliance issues (cookies, trackers, consent banner, privacy policy) and get a developer-friendly report with fixes. Optional Claude-powered policy review.",
+  "type": "module",
+  "main": "src/scanner.js",
+  "bin": {
+    "gdpr-scan": "src/cli.js"
+  },
+  "scripts": {
+    "scan": "node src/cli.js",
+    "test": "node --test \"test/*.test.js\"",
+    "demo": "node examples/demo-site/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "gdpr",
+    "privacy",
+    "cookies",
+    "compliance",
+    "eprivacy",
+    "consent",
+    "cli",
+    "claude"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "exports": {
+    ".": "./src/scanner.js",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Brewly Coffee - Fresh beans, delivered</title>
+  <!-- Fonts are self-hosted: no visitor IPs sent to Google -->
+  <style>@font-face{font-family:Inter;src:url("/after/fonts/inter.woff2") format("woff2");font-display:swap}
+  body{font-family:Inter,sans-serif;margin:0}#cookie-banner{position:fixed;bottom:0;left:0;right:0;background:#222;color:#fff;padding:16px}</style>
+  <!-- Analytics stays inert until the visitor opts in to "analytics" -->
+  <script type="text/plain" data-category="analytics" data-src="https://www.googletagmanager.com/gtag/js?id=G-DEMO123"></script>
+  <script type="text/plain" data-category="analytics">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DEMO123', { anonymize_ip: true });
+  </script>
+  <!-- Meta Pixel only after "marketing" consent -->
+  <script type="text/plain" data-category="marketing">
+    fbq('init', '000000000000000');
+    fbq('track', 'PageView');
+  </script>
+</head>
+<body>
+  <header><h1>Brewly Coffee</h1><nav><a href="/after/">Shop</a> <a href="/after/">Subscriptions</a></nav></header>
+  <main>
+    <h2>Single-origin beans, roasted weekly</h2>
+    <form action="/after/newsletter" method="post">
+      <label>Email <input type="email" name="email"></label>
+      <label><input type="checkbox" name="newsletter-optin"> Send me the newsletter (unsubscribe any time)</label>
+      <button>Get 10% off</button>
+    </form>
+    <!-- Click-to-load, privacy-enhanced embed -->
+    <div class="video-placeholder" data-src="https://www.youtube-nocookie.com/embed/DEMO_VIDEO_ID">
+      <button>Load video from YouTube</button>
+    </div>
+  </main>
+
+  <div id="cookie-banner" class="cookie-consent" role="dialog" aria-label="Cookie consent">
+    <p>We use cookies for analytics and marketing only if you allow it. Read our <a href="/after/privacy.html#cookies">cookie policy</a>.</p>
+    <label><input type="checkbox" name="necessary" checked disabled> Strictly necessary</label>
+    <label><input type="checkbox" name="analytics"> Analytics</label>
+    <label><input type="checkbox" name="marketing"> Marketing</label>
+    <button id="reject-all">Reject all</button>
+    <button id="customize">Customise</button>
+    <button id="accept-all">Accept all</button>
+  </div>
+
+  <footer>
+    <a href="/after/privacy.html">Privacy Policy</a> · <a href="#" id="open-consent">Cookie settings</a> · © 2026 Brewly Coffee Ltd (fictional demo company)
+  </footer>
+</body>
+</html>

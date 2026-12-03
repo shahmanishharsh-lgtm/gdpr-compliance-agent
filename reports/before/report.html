@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GDPR Compliance Report - http://localhost:4173/before/</title>
+<style>
+  :root{--bg:#f7f7f8;--card:#fff;--ink:#1d1d1f;--mute:#5f6368;--line:#e4e4e7;--fail:#b42318;--warn:#b08800;--pass:#1a7f37}
+  @media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1c1c1f;--ink:#ececf0;--mute:#a1a1aa;--line:#2e2e33}}
+  *{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  main{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 12px}h3{font-size:16px;margin:28px 0 10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .score{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;border:8px solid #b42318;text-align:center}
+  .score b{font-size:30px;display:block;line-height:1}.score span{font-size:12px;color:var(--mute)}
+  .meta{color:var(--mute);font-size:14px}.meta a{color:inherit}
+  .pills{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pill{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line)}
+  .pill.fail{color:var(--fail)}.pill.warn{color:var(--warn)}.pill.pass{color:var(--pass)}
+  .summary{background:var(--card);border-left:4px solid #6366f1;padding:14px 18px;border-radius:8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;color:var(--mute)}
+  .f{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+  .f.fail{border-left-color:var(--fail)}.f.warn{border-left-color:var(--warn)}.f.pass{border-left-color:var(--pass)}
+  .f header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.f h4{margin:0;font-size:15px}
+  .badge,.sev{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+  .badge.fail{background:var(--fail);color:#fff}.badge.warn{background:var(--warn);color:#fff}.badge.pass{background:var(--pass);color:#fff}
+  .sev{border:1px solid var(--line);color:var(--mute)}.sev.critical{color:var(--fail);border-color:var(--fail)}
+  .ref{color:var(--mute);font-size:13px;margin:6px 0}.f ul{margin:6px 0;padding-left:20px;font-size:14px;word-break:break-word}.rec{margin:8px 0 0}
+  pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+  details summary{cursor:pointer;color:#6366f1;font-size:14px;margin-top:6px}
+  .passed summary{font-size:15px;color:var(--ink);font-weight:600}
+  footer{margin-top:40px;color:var(--mute);font-size:13px}
+</style></head><body><main>
+<section class="hero">
+  <div class="score"><div><b>29</b><span>/100 · F</span></div></div>
+  <div><h1>GDPR Compliance Report</h1>
+    <div class="meta">Target <a href="http://localhost:4173/before/">http://localhost:4173/before/</a> · scanned 2026-12-03T06:00:37.531Z<br>
+    Privacy policy: <a href="http://localhost:4173/before/privacy.html">http://localhost:4173/before/privacy.html</a> · AI review: off</div>
+    <div class="pills"><span class="pill fail">10 failed</span><span class="pill warn">15 warnings</span><span class="pill pass">5 passed</span></div>
+  </div>
+</section>
+
+<h2>Fix first</h2>
+<table><thead><tr><th>#</th><th>Severity</th><th>Issue</th><th>Legal basis</th></tr></thead><tbody>
+<tr><td>1</td><td><span class="sev critical">critical</span></td><td>2 non-essential cookie(s) set before any consent</td><td>ePrivacy Directive Art. 5(3); GDPR Art. 6(1)(a), Art. 7</td></tr><tr><td>2</td><td><span class="sev critical">critical</span></td><td>3 tracker(s) load before consent</td><td>ePrivacy Directive Art. 5(3); GDPR Art. 6(1)(a), Art. 7; EDPB Guidelines 05/2020</td></tr><tr><td>3</td><td><span class="sev high">high</span></td><td>No &quot;Reject&quot; option on the first layer of the banner</td><td>GDPR Art. 7(3), Recital 42; EDPB Cookie Banner Taskforce Report (2023) §3.1</td></tr><tr><td>4</td><td><span class="sev high">high</span></td><td>Banner relies on implied consent (&quot;by continuing to browse...&quot;)</td><td>GDPR Art. 4(11), Recital 32; CJEU C-673/17 Planet49</td></tr><tr><td>5</td><td><span class="sev high">high</span></td><td>Pre-ticked consent checkboxes</td><td>GDPR Recital 32; CJEU C-673/17 Planet49</td></tr><tr><td>6</td><td><span class="sev high">high</span></td><td>Missing: Identity and contact details of the controller</td><td>Art. 13(1)(a)</td></tr><tr><td>7</td><td><span class="sev high">high</span></td><td>Missing: Legal basis for each purpose</td><td>Art. 13(1)(c), Art. 6(1)</td></tr><tr><td>8</td><td><span class="sev high">high</span></td><td>Missing: Retention period or criteria</td><td>Art. 13(2)(a)</td></tr><tr><td>9</td><td><span class="sev medium">medium</span></td><td>Google Fonts loaded from Google servers</td><td>Art. 6(1), Art. 44 transfers; LG München I, 3 O 17493/20 (2022)</td></tr><tr><td>10</td><td><span class="sev medium">medium</span></td><td>Third-party embeds set tracking cookies on page load</td><td>ePrivacy Directive Art. 5(3)</td></tr><tr><td>11</td><td><span class="sev high">high</span></td><td>Data subject rights (access, rectification, erasure, restriction, portability, objection) - incomplete</td><td>Art. 13(2)(b), Arts. 15-21</td></tr><tr><td>12</td><td><span class="sev medium">medium</span></td><td>Cookies with a lifetime longer than 13 months</td><td>Art. 5(1)(e) storage limitation; CNIL cookie guidelines</td></tr><tr><td>13</td><td><span class="sev medium">medium</span></td><td>No way to choose consent per purpose</td><td>GDPR Art. 4(11) &quot;specific&quot;, Recital 43; EDPB Guidelines 05/2020 §3.1.2</td></tr><tr><td>14</td><td><span class="sev medium">medium</span></td><td>No persistent way to withdraw consent</td><td>GDPR Art. 7(3) - withdrawing must be as easy as giving consent</td></tr><tr><td>15</td><td><span class="sev medium">medium</span></td><td>Missing: Transfers to third countries and safeguards</td><td>Art. 13(1)(f), Chapter V</td></tr><tr><td>16</td><td><span class="sev medium">medium</span></td><td>Missing: Right to withdraw consent at any time</td><td>Art. 13(2)(c), Art. 7(3)</td></tr><tr><td>17</td><td><span class="sev medium">medium</span></td><td>Missing: Right to lodge a complaint with a supervisory authority</td><td>Art. 13(2)(d), Art. 77</td></tr><tr><td>18</td><td><span class="sev low">low</span></td><td>Referrer-Policy may leak full URLs to third parties</td><td>Art. 5(1)(c) data minimisation, Art. 25 data protection by design</td></tr><tr><td>19</td><td><span class="sev low">low</span></td><td>Cookies missing Secure or SameSite attributes</td><td>Art. 32 - security of processing</td></tr><tr><td>20</td><td><span class="sev low">low</span></td><td>Banner does not link to the privacy or cookie policy</td><td>GDPR Art. 4(11) &quot;informed&quot;, Art. 13</td></tr><tr><td>21</td><td><span class="sev low">low</span></td><td>Missing: Contact details of the Data Protection Officer (where appointed)</td><td>Art. 13(1)(b)</td></tr><tr><td>22</td><td><span class="sev low">low</span></td><td>Missing: Whether providing data is a statutory/contractual requirement</td><td>Art. 13(2)(e)</td></tr><tr><td>23</td><td><span class="sev low">low</span></td><td>Missing: Automated decision-making / profiling</td><td>Art. 13(2)(f), Art. 22</td></tr><tr><td>24</td><td><span class="sev info">info</span></td><td>Scanned over plain HTTP (local target, HTTPS check skipped)</td><td>Art. 32(1)(a) - security of processing</td></tr><tr><td>25</td><td><span class="sev info">info</span></td><td>Missing: Date of last update</td><td>Art. 12 (transparency, good practice)</td></tr>
+</tbody></table>
+<h2>Issues in detail</h2>
+<h3>Transport security</h3>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev low">low</span><h4>Referrer-Policy may leak full URLs to third parties</h4></header>
+      <p class="ref">Art. 5(1)(c) data minimisation, Art. 25 data protection by design</p>
+      <ul><li>Referrer-Policy header missing</li></ul>
+      <p class="rec"><strong>Fix:</strong> Full URLs (which can contain search terms, IDs or emails) are sent to every third-party resource. Restrict the referrer.</p>
+      <details><summary>Suggested code</summary><pre><code>Referrer-Policy: strict-origin-when-cross-origin</code></pre></details>
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev info">info</span><h4>Scanned over plain HTTP (local target, HTTPS check skipped)</h4></header>
+      <p class="ref">Art. 32(1)(a) - security of processing</p>
+      <ul><li>http://localhost:4173/before/</li></ul>
+      <p class="rec"><strong>Fix:</strong> Make sure production is served over HTTPS only.</p>
+      
+    </article><h3>Cookies</h3>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev critical">critical</span><h4>2 non-essential cookie(s) set before any consent</h4></header>
+      <p class="ref">ePrivacy Directive Art. 5(3); GDPR Art. 6(1)(a), Art. 7</p>
+      <ul><li>_ga (Google Analytics) - set by server on first page load</li><li>_fbp (Meta Pixel) - set by server on first page load</li></ul>
+      <p class="rec"><strong>Fix:</strong> Only strictly necessary cookies may be set before consent. Set analytics/marketing cookies only after the visitor clicks &quot;Accept&quot;, and not at all after &quot;Reject&quot;.</p>
+      <details><summary>Suggested code</summary><pre><code>// Server: only set tracking cookies when the consent cookie allows it
+if (req.cookies.consent?.includes(&#39;analytics&#39;)) {
+  res.cookie(&#39;_ga&#39;, id, { maxAge: 395 * 864e5, secure: true, sameSite: &#39;lax&#39; });
+}</code></pre></details>
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev medium">medium</span><h4>Cookies with a lifetime longer than 13 months</h4></header>
+      <p class="ref">Art. 5(1)(e) storage limitation; CNIL cookie guidelines</p>
+      <ul><li>_ga: 730 days</li></ul>
+      <p class="rec"><strong>Fix:</strong> Limit cookie lifetime to 13 months at most and re-ask for consent when it expires.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev low">low</span><h4>Cookies missing Secure or SameSite attributes</h4></header>
+      <p class="ref">Art. 32 - security of processing</p>
+      <ul><li>sessionid: Secure=false, SameSite=unset, HttpOnly=false</li><li>_ga: Secure=false, SameSite=unset, HttpOnly=false</li><li>_fbp: Secure=false, SameSite=unset, HttpOnly=false</li></ul>
+      <p class="rec"><strong>Fix:</strong> Set Secure and SameSite on every cookie in production, and HttpOnly on session cookies.</p>
+      <details><summary>Suggested code</summary><pre><code>Set-Cookie: session=...; Secure; HttpOnly; SameSite=Lax; Path=/</code></pre></details>
+    </article><h3>Third-party trackers</h3>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev critical">critical</span><h4>3 tracker(s) load before consent</h4></header>
+      <p class="ref">ePrivacy Directive Art. 5(3); GDPR Art. 6(1)(a), Art. 7; EDPB Guidelines 05/2020</p>
+      <ul><li>Google Analytics [analytics] via &lt;script&gt; https://www.googletagmanager.com/gtag/js?id=G-DEMO123</li><li>Google Analytics (inline gtag config) [analytics] via &lt;script&gt; (inline script)</li><li>Meta Pixel (inline fbq init) [advertising] via &lt;script&gt; (inline script)</li></ul>
+      <p class="rec"><strong>Fix:</strong> Do not load analytics, advertising or session-recording scripts until the visitor has opted in. Mark them inert (type=&quot;text/plain&quot;) and let your CMP activate them per category.</p>
+      <details><summary>Suggested code</summary><pre><code>&lt;!-- Before: runs immediately --&gt;
+&lt;script async src=&quot;https://www.googletagmanager.com/gtag/js?id=G-XXXX&quot;&gt;&lt;/script&gt;
+
+&lt;!-- After: inert until the CMP enables the &quot;analytics&quot; category --&gt;
+&lt;script type=&quot;text/plain&quot; data-category=&quot;analytics&quot;
+        data-src=&quot;https://www.googletagmanager.com/gtag/js?id=G-XXXX&quot;&gt;&lt;/script&gt;</code></pre></details>
+    </article>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev medium">medium</span><h4>Google Fonts loaded from Google servers</h4></header>
+      <p class="ref">Art. 6(1), Art. 44 transfers; LG München I, 3 O 17493/20 (2022)</p>
+      <ul><li>https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap</li></ul>
+      <p class="rec"><strong>Fix:</strong> The visitor&#39;s IP address is sent to Google without a legal basis. Self-host the font files instead.</p>
+      <details><summary>Suggested code</summary><pre><code>/* Self-host: download the woff2 files and serve them yourself */
+@font-face {
+  font-family: &quot;Inter&quot;;
+  src: url(&quot;/fonts/inter.woff2&quot;) format(&quot;woff2&quot;);
+  font-display: swap;
+}</code></pre></details>
+    </article>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev medium">medium</span><h4>Third-party embeds set tracking cookies on page load</h4></header>
+      <p class="ref">ePrivacy Directive Art. 5(3)</p>
+      <ul><li>https://www.youtube.com/embed/DEMO_VIDEO_ID</li></ul>
+      <p class="rec"><strong>Fix:</strong> Use youtube-nocookie.com and a click-to-load placeholder so no request reaches YouTube until the visitor opts in.</p>
+      <details><summary>Suggested code</summary><pre><code>&lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/VIDEO_ID&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre></details>
+    </article><h3>Consent mechanism</h3>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev high">high</span><h4>No &quot;Reject&quot; option on the first layer of the banner</h4></header>
+      <p class="ref">GDPR Art. 7(3), Recital 42; EDPB Cookie Banner Taskforce Report (2023) §3.1</p>
+      <ul><li>Buttons found: Accept | ×</li></ul>
+      <p class="rec"><strong>Fix:</strong> Refusing must be as easy as accepting: put a &quot;Reject all&quot; button next to &quot;Accept all&quot;, with the same size and prominence.</p>
+      <details><summary>Suggested code</summary><pre><code>&lt;button id=&quot;reject-all&quot;&gt;Reject all&lt;/button&gt;
+&lt;button id=&quot;accept-all&quot;&gt;Accept all&lt;/button&gt;
+&lt;button id=&quot;customize&quot;&gt;Customise&lt;/button&gt;</code></pre></details>
+    </article>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev high">high</span><h4>Banner relies on implied consent (&quot;by continuing to browse...&quot;)</h4></header>
+      <p class="ref">GDPR Art. 4(11), Recital 32; CJEU C-673/17 Planet49</p>
+      <ul><li>By continuing to browse the site you agree</li></ul>
+      <p class="rec"><strong>Fix:</strong> Consent needs a clear affirmative act. Scrolling or continuing to browse is not consent. Remove the wording and require a click on &quot;Accept&quot;.</p>
+      
+    </article>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev high">high</span><h4>Pre-ticked consent checkboxes</h4></header>
+      <p class="ref">GDPR Recital 32; CJEU C-673/17 Planet49</p>
+      <ul><li>checkbox &quot;analytics&quot; is checked by default</li><li>checkbox &quot;marketing&quot; is checked by default</li></ul>
+      <p class="rec"><strong>Fix:</strong> Leave every non-essential category unticked by default.</p>
+      <details><summary>Suggested code</summary><pre><code>&lt;input type=&quot;checkbox&quot; name=&quot;analytics&quot;&gt; &lt;!-- no &quot;checked&quot; attribute --&gt;</code></pre></details>
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev medium">medium</span><h4>No way to choose consent per purpose</h4></header>
+      <p class="ref">GDPR Art. 4(11) &quot;specific&quot;, Recital 43; EDPB Guidelines 05/2020 §3.1.2</p>
+      <ul><li>Buttons: Accept | ×</li></ul>
+      <p class="rec"><strong>Fix:</strong> Offer a &quot;Customise&quot; / &quot;Settings&quot; layer where analytics, marketing and other purposes can be accepted separately.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev medium">medium</span><h4>No persistent way to withdraw consent</h4></header>
+      <p class="ref">GDPR Art. 7(3) - withdrawing must be as easy as giving consent</p>
+      <ul><li>No &quot;Cookie settings&quot; link outside the banner</li></ul>
+      <p class="rec"><strong>Fix:</strong> Add a &quot;Cookie settings&quot; link in the footer of every page that reopens the consent dialog.</p>
+      <details><summary>Suggested code</summary><pre><code>&lt;footer&gt;&lt;a href=&quot;#&quot; onclick=&quot;openConsentSettings();return false;&quot;&gt;Cookie settings&lt;/a&gt;&lt;/footer&gt;</code></pre></details>
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev low">low</span><h4>Banner does not link to the privacy or cookie policy</h4></header>
+      <p class="ref">GDPR Art. 4(11) &quot;informed&quot;, Art. 13</p>
+      <ul><li>No privacy/cookie link inside the banner</li></ul>
+      <p class="rec"><strong>Fix:</strong> Link the privacy/cookie policy from the banner so consent is informed.</p>
+      
+    </article><h3>Privacy policy (Art. 13/14)</h3>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev high">high</span><h4>Missing: Identity and contact details of the controller</h4></header>
+      <p class="ref">Art. 13(1)(a)</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> State the legal name of the company acting as controller and give a postal address and an email address people can use.</p>
+      
+    </article>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev high">high</span><h4>Missing: Legal basis for each purpose</h4></header>
+      <p class="ref">Art. 13(1)(c), Art. 6(1)</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> Map every purpose to one Art. 6(1) basis (consent, contract, legal obligation, vital interests, public task, legitimate interests). Where you rely on legitimate interests, name the interest.</p>
+      
+    </article>
+    <article class="f fail">
+      <header><span class="badge fail">FAIL</span><span class="sev high">high</span><h4>Missing: Retention period or criteria</h4></header>
+      <p class="ref">Art. 13(2)(a)</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> Give concrete retention periods per data category (e.g. &quot;invoices: 10 years for tax law; analytics: 14 months&quot;) or the criteria used to decide them.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev high">high</span><h4>Data subject rights (access, rectification, erasure, restriction, portability, objection) - incomplete</h4></header>
+      <p class="ref">Art. 13(2)(b), Arts. 15-21</p>
+      <ul><li>Not mentioned: rectification, restriction, portability, objection</li></ul>
+      <p class="rec"><strong>Fix:</strong> List every right in Arts. 15-21 by name and explain how to exercise it (e.g. a dedicated email address or self-service page) and the one-month response deadline.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev medium">medium</span><h4>Missing: Transfers to third countries and safeguards</h4></header>
+      <p class="ref">Art. 13(1)(f), Chapter V</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> Say whether data leaves the EEA, to which countries, and on which safeguard (adequacy decision, EU-US Data Privacy Framework, Standard Contractual Clauses).</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev medium">medium</span><h4>Missing: Right to withdraw consent at any time</h4></header>
+      <p class="ref">Art. 13(2)(c), Art. 7(3)</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> State that consent can be withdrawn at any time, as easily as it was given, and link to the cookie settings.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev medium">medium</span><h4>Missing: Right to lodge a complaint with a supervisory authority</h4></header>
+      <p class="ref">Art. 13(2)(d), Art. 77</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> Tell people they can complain to a supervisory authority and name/link the lead authority.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev low">low</span><h4>Missing: Contact details of the Data Protection Officer (where appointed)</h4></header>
+      <p class="ref">Art. 13(1)(b)</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> If you have appointed a DPO (required under Art. 37 for public bodies and large-scale monitoring), publish their contact details. If not, say so to avoid ambiguity.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev low">low</span><h4>Missing: Whether providing data is a statutory/contractual requirement</h4></header>
+      <p class="ref">Art. 13(2)(e)</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> Explain which fields are mandatory and what happens if they are not provided.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev low">low</span><h4>Missing: Automated decision-making / profiling</h4></header>
+      <p class="ref">Art. 13(2)(f), Art. 22</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> State whether you make solely automated decisions with legal or similar effects (or profile users), and if so the logic involved.</p>
+      
+    </article>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev info">info</span><h4>Missing: Date of last update</h4></header>
+      <p class="ref">Art. 12 (transparency, good practice)</p>
+      <ul><li>No matching wording found in the policy</li></ul>
+      <p class="rec"><strong>Fix:</strong> Show a &quot;Last updated&quot; date so users can tell when the notice changed.</p>
+      
+    </article>
+<h2>Passed checks</h2>
+<details class="passed"><summary>5 checks passed</summary>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Privacy policy is linked and reachable</h4></header>
+      <p class="ref">GDPR Art. 12(1)</p>
+      <ul><li>http://localhost:4173/before/privacy.html</li><li>113 words</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Purposes of the processing</h4></header>
+      <p class="ref">Art. 13(1)(c)</p>
+      <ul><li>&quot;...tion about how you use our website. How we use it We use your information to process orders, send you our newsletter and improve our services. Sha...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Recipients or categories of recipients</h4></header>
+      <p class="ref">Art. 13(1)(e)</p>
+      <ul><li>&quot;...wsletter and improve our services. Sharing We may share your information with trusted partners who help us run our business. Cookies We use cookies...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Cookies and similar technologies explained</h4></header>
+      <p class="ref">ePrivacy Art. 5(3), GDPR Art. 13</p>
+      <ul><li>&quot;...th trusted partners who help us run our business. Cookies We use cookies to make the website work and to understand our visito...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev info">info</span><h4>Cookie banner found</h4></header>
+      <p class="ref">GDPR Art. 4(11), Art. 7; ePrivacy Art. 5(3); EDPB Cookie Banner Taskforce Report (2023)</p>
+      <ul><li>Banner text: &quot;This website uses cookies to improve your experience. By continuing to browse the site you agree to our use of cookies. Analytics Marketing Accept ×&quot;</li><li>Controls: Accept | ×</li></ul>
+      
+      
+    </article></details>
+<footer>Generated by gdpr-compliance-agent v1.0.0. This report is produced by an automated tool to help developers find likely compliance gaps. It is not legal advice; have a qualified privacy professional review your processing activities.</footer>
+</main></body></html>

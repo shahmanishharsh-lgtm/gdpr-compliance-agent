@@ -1,0 +1,353 @@
+{
+  "tool": {
+    "name": "gdpr-compliance-agent",
+    "version": "1.0.0"
+  },
+  "target": "http://localhost:4173/after/",
+  "scannedAt": "2026-12-03T06:00:38.452Z",
+  "policyUrl": "http://localhost:4173/after/privacy.html",
+  "score": 100,
+  "grade": "A",
+  "summary": null,
+  "ai": null,
+  "counts": {
+    "fail": 0,
+    "warn": 1,
+    "pass": 21
+  },
+  "facts": {
+    "trackers": [
+      {
+        "name": "Google Analytics",
+        "category": "analytics",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-DEMO123",
+        "consentGated": true
+      },
+      {
+        "name": "Google Analytics (inline gtag config)",
+        "category": "analytics",
+        "url": "(inline script)",
+        "consentGated": true
+      },
+      {
+        "name": "Meta Pixel (inline fbq init)",
+        "category": "advertising",
+        "url": "(inline script)",
+        "consentGated": true
+      }
+    ],
+    "cookies": [
+      {
+        "name": "sessionid",
+        "lifetimeDays": null,
+        "secure": true,
+        "httpOnly": true,
+        "sameSite": "Lax",
+        "essential": true,
+        "provider": null
+      }
+    ],
+    "banner": {
+      "cmp": null,
+      "buttons": [
+        "cookie policy",
+        "Reject all",
+        "Customise",
+        "Accept all"
+      ],
+      "hasReject": true
+    }
+  },
+  "findings": [
+    {
+      "evidence": [
+        "http://localhost:4173/after/"
+      ],
+      "source": "rule",
+      "id": "transport.https",
+      "category": "transport",
+      "status": "warn",
+      "severity": "info",
+      "title": "Scanned over plain HTTP (local target, HTTPS check skipped)",
+      "article": "Art. 32(1)(a) - security of processing",
+      "recommendation": "Make sure production is served over HTTPS only."
+    },
+    {
+      "evidence": [
+        "sessionid (classified essential)"
+      ],
+      "source": "rule",
+      "id": "cookies.pre-consent",
+      "category": "cookies",
+      "status": "pass",
+      "severity": "critical",
+      "title": "No non-essential cookies set by the server before consent",
+      "article": "ePrivacy Directive Art. 5(3)",
+      "recommendation": "Cookies set by JavaScript are not visible to a static scan; verify them in a browser with storage cleared."
+    },
+    {
+      "evidence": [
+        "Google Analytics - consent-gated",
+        "Google Analytics (inline gtag config) - consent-gated",
+        "Meta Pixel (inline fbq init) - consent-gated"
+      ],
+      "source": "rule",
+      "id": "trackers.pre-consent",
+      "category": "trackers",
+      "status": "pass",
+      "severity": "critical",
+      "title": "No ungated third-party trackers found in page markup",
+      "article": "ePrivacy Directive Art. 5(3)",
+      "recommendation": "Trackers injected later by a tag manager are not visible statically; check the network tab with consent rejected."
+    },
+    {
+      "evidence": [
+        "Buttons: cookie policy | Reject all | Customise | Accept all"
+      ],
+      "source": "rule",
+      "id": "consent.reject-button",
+      "category": "consent",
+      "status": "pass",
+      "severity": "high",
+      "title": "\"Reject\" option available on the first layer",
+      "article": "EDPB Cookie Banner Taskforce Report (2023)",
+      "recommendation": "Check that the reject button is styled as prominently as accept."
+    },
+    {
+      "evidence": [
+        "http://localhost:4173/after/privacy.html",
+        "363 words"
+      ],
+      "source": "rule",
+      "id": "policy.link",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Privacy policy is linked and reachable",
+      "article": "GDPR Art. 12(1)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...ee Ltd, 1 Example Street, Dublin, Ireland, is the data controller responsible for your personal data. Contact us at privacy@brewly.exam...\""
+      ],
+      "source": "rule",
+      "id": "policy.controller-identity",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Identity and contact details of the controller",
+      "article": "Art. 13(1)(a)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...basis Orders (name, email, delivery address): the purpose is to fulfil your order. Legal basis: performance of a contract (Art....\""
+      ],
+      "source": "rule",
+      "id": "policy.purposes",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Purposes of the processing",
+      "article": "Art. 13(1)(c)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...ly.example. 2. What we collect, why, and on which legal basis Orders (name, email, delivery address): the purpose is to fulfil your...\""
+      ],
+      "source": "rule",
+      "id": "policy.legal-basis",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Legal basis for each purpose",
+      "article": "Art. 13(1)(c), Art. 6(1)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...y decision or on Standard Contractual Clauses. 5. How long we keep data (retention) Order data: 3 years after your last order. I...\""
+      ],
+      "source": "rule",
+      "id": "policy.retention",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Retention period or criteria",
+      "article": "Art. 13(2)(a)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "All elements mentioned"
+      ],
+      "source": "rule",
+      "id": "policy.rights",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Data subject rights (access, rectification, erasure, restriction, portability, objection)",
+      "article": "Art. 13(2)(b), Arts. 15-21",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "Link/button outside the banner reopens consent settings"
+      ],
+      "source": "rule",
+      "id": "consent.withdraw",
+      "category": "consent",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Persistent link to change cookie settings found",
+      "article": "GDPR Art. 7(3)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...to provide optional fields has no consequence. 3. Recipients We share personal data with these processors and recipients: Stripe...\""
+      ],
+      "source": "rule",
+      "id": "policy.recipients",
+      "category": "policy",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Recipients or categories of recipients",
+      "article": "Art. 13(1)(e)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...a (advertising, if you consent). 4. International transfers Some recipients are located outside the EEA, in the United States. T...\""
+      ],
+      "source": "rule",
+      "id": "policy.international-transfers",
+      "category": "policy",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Transfers to third countries and safeguards",
+      "article": "Art. 13(1)(f), Chapter V",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...processing based on legitimate interests. You can withdraw your consent at any time via \"Cookie settings\" or the unsubscribe link, without af...\""
+      ],
+      "source": "rule",
+      "id": "policy.withdraw-consent",
+      "category": "policy",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Right to withdraw consent at any time",
+      "article": "Art. 13(2)(c), Art. 7(3)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...swer within one month. You also have the right to lodge a complaint with a supervisory authority, such as the Irish Data Protection Commi...\""
+      ],
+      "source": "rule",
+      "id": "policy.complaint",
+      "category": "policy",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Right to lodge a complaint with a supervisory authority",
+      "article": "Art. 13(2)(d), Art. 77",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...s. You can withdraw your consent at any time via \"Cookie settings\" or the unsubscribe link, without affecting earlier processi...\""
+      ],
+      "source": "rule",
+      "id": "policy.cookies-section",
+      "category": "policy",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Cookies and similar technologies explained",
+      "article": "ePrivacy Art. 5(3), GDPR Art. 13",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "Referrer-Policy: strict-origin-when-cross-origin"
+      ],
+      "source": "rule",
+      "id": "transport.referrer-policy",
+      "category": "transport",
+      "status": "pass",
+      "severity": "low",
+      "title": "Referrer-Policy restricts URL leakage",
+      "article": "Art. 25 data protection by design",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...l data. Contact us at privacy@brewly.example. Our Data Protection Officer can be reached at dpo@brewly.example. 2. What we collect, why, and on...\""
+      ],
+      "source": "rule",
+      "id": "policy.dpo-contact",
+      "category": "policy",
+      "status": "pass",
+      "severity": "low",
+      "title": "Contact details of the Data Protection Officer (where appointed)",
+      "article": "Art. 13(1)(b)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...preventing payment fraud (Art. 6(1)(f)). You are required to provide your name and address to place an order; if you do not, we will not b...\""
+      ],
+      "source": "rule",
+      "id": "policy.statutory-requirement",
+      "category": "policy",
+      "status": "pass",
+      "severity": "low",
+      "title": "Whether providing data is a statutory/contractual requirement",
+      "article": "Art. 13(2)(e)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...as the Irish Data Protection Commission (DPC). 7. Automated decision-making We do not use automated decision-making or profiling that prod...\""
+      ],
+      "source": "rule",
+      "id": "policy.automated-decisions",
+      "category": "policy",
+      "status": "pass",
+      "severity": "low",
+      "title": "Automated decision-making / profiling",
+      "article": "Art. 13(2)(f), Art. 22",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "Banner text: \"We use cookies for analytics and marketing only if you allow it. Read our cookie policy. Strictly necessary Analytics Marketing Reject all Customise Accept all\"",
+        "Controls: cookie policy | Reject all | Customise | Accept all"
+      ],
+      "source": "rule",
+      "id": "consent.banner",
+      "category": "consent",
+      "status": "pass",
+      "severity": "info",
+      "title": "Cookie banner found",
+      "article": "GDPR Art. 4(11), Art. 7; ePrivacy Art. 5(3); EDPB Cookie Banner Taskforce Report (2023)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"Privacy Policy Last updated: 1 December 2026 1. Who we are Brewly Coffee Ltd, 1 Example Street, D...\""
+      ],
+      "source": "rule",
+      "id": "policy.last-updated",
+      "category": "policy",
+      "status": "pass",
+      "severity": "info",
+      "title": "Date of last update",
+      "article": "Art. 12 (transparency, good practice)",
+      "recommendation": ""
+    }
+  ]
+}

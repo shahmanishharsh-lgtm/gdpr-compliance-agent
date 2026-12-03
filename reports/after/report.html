@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GDPR Compliance Report - http://localhost:4173/after/</title>
+<style>
+  :root{--bg:#f7f7f8;--card:#fff;--ink:#1d1d1f;--mute:#5f6368;--line:#e4e4e7;--fail:#b42318;--warn:#b08800;--pass:#1a7f37}
+  @media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1c1c1f;--ink:#ececf0;--mute:#a1a1aa;--line:#2e2e33}}
+  *{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  main{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 12px}h3{font-size:16px;margin:28px 0 10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .score{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;border:8px solid #1a7f37;text-align:center}
+  .score b{font-size:30px;display:block;line-height:1}.score span{font-size:12px;color:var(--mute)}
+  .meta{color:var(--mute);font-size:14px}.meta a{color:inherit}
+  .pills{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pill{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line)}
+  .pill.fail{color:var(--fail)}.pill.warn{color:var(--warn)}.pill.pass{color:var(--pass)}
+  .summary{background:var(--card);border-left:4px solid #6366f1;padding:14px 18px;border-radius:8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;color:var(--mute)}
+  .f{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+  .f.fail{border-left-color:var(--fail)}.f.warn{border-left-color:var(--warn)}.f.pass{border-left-color:var(--pass)}
+  .f header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.f h4{margin:0;font-size:15px}
+  .badge,.sev{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+  .badge.fail{background:var(--fail);color:#fff}.badge.warn{background:var(--warn);color:#fff}.badge.pass{background:var(--pass);color:#fff}
+  .sev{border:1px solid var(--line);color:var(--mute)}.sev.critical{color:var(--fail);border-color:var(--fail)}
+  .ref{color:var(--mute);font-size:13px;margin:6px 0}.f ul{margin:6px 0;padding-left:20px;font-size:14px;word-break:break-word}.rec{margin:8px 0 0}
+  pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+  details summary{cursor:pointer;color:#6366f1;font-size:14px;margin-top:6px}
+  .passed summary{font-size:15px;color:var(--ink);font-weight:600}
+  footer{margin-top:40px;color:var(--mute);font-size:13px}
+</style></head><body><main>
+<section class="hero">
+  <div class="score"><div><b>100</b><span>/100 · A</span></div></div>
+  <div><h1>GDPR Compliance Report</h1>
+    <div class="meta">Target <a href="http://localhost:4173/after/">http://localhost:4173/after/</a> · scanned 2026-12-03T06:00:38.452Z<br>
+    Privacy policy: <a href="http://localhost:4173/after/privacy.html">http://localhost:4173/after/privacy.html</a> · AI review: off</div>
+    <div class="pills"><span class="pill fail">0 failed</span><span class="pill warn">1 warnings</span><span class="pill pass">21 passed</span></div>
+  </div>
+</section>
+
+<h2>Fix first</h2>
+<table><thead><tr><th>#</th><th>Severity</th><th>Issue</th><th>Legal basis</th></tr></thead><tbody>
+<tr><td>1</td><td><span class="sev info">info</span></td><td>Scanned over plain HTTP (local target, HTTPS check skipped)</td><td>Art. 32(1)(a) - security of processing</td></tr>
+</tbody></table>
+<h2>Issues in detail</h2>
+<h3>Transport security</h3>
+    <article class="f warn">
+      <header><span class="badge warn">WARN</span><span class="sev info">info</span><h4>Scanned over plain HTTP (local target, HTTPS check skipped)</h4></header>
+      <p class="ref">Art. 32(1)(a) - security of processing</p>
+      <ul><li>http://localhost:4173/after/</li></ul>
+      <p class="rec"><strong>Fix:</strong> Make sure production is served over HTTPS only.</p>
+      
+    </article>
+<h2>Passed checks</h2>
+<details class="passed"><summary>21 checks passed</summary>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev critical">critical</span><h4>No non-essential cookies set by the server before consent</h4></header>
+      <p class="ref">ePrivacy Directive Art. 5(3)</p>
+      <ul><li>sessionid (classified essential)</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev critical">critical</span><h4>No ungated third-party trackers found in page markup</h4></header>
+      <p class="ref">ePrivacy Directive Art. 5(3)</p>
+      <ul><li>Google Analytics - consent-gated</li><li>Google Analytics (inline gtag config) - consent-gated</li><li>Meta Pixel (inline fbq init) - consent-gated</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>&quot;Reject&quot; option available on the first layer</h4></header>
+      <p class="ref">EDPB Cookie Banner Taskforce Report (2023)</p>
+      <ul><li>Buttons: cookie policy | Reject all | Customise | Accept all</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Privacy policy is linked and reachable</h4></header>
+      <p class="ref">GDPR Art. 12(1)</p>
+      <ul><li>http://localhost:4173/after/privacy.html</li><li>363 words</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Identity and contact details of the controller</h4></header>
+      <p class="ref">Art. 13(1)(a)</p>
+      <ul><li>&quot;...ee Ltd, 1 Example Street, Dublin, Ireland, is the data controller responsible for your personal data. Contact us at privacy@brewly.exam...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Purposes of the processing</h4></header>
+      <p class="ref">Art. 13(1)(c)</p>
+      <ul><li>&quot;...basis Orders (name, email, delivery address): the purpose is to fulfil your order. Legal basis: performance of a contract (Art....&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Legal basis for each purpose</h4></header>
+      <p class="ref">Art. 13(1)(c), Art. 6(1)</p>
+      <ul><li>&quot;...ly.example. 2. What we collect, why, and on which legal basis Orders (name, email, delivery address): the purpose is to fulfil your...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Retention period or criteria</h4></header>
+      <p class="ref">Art. 13(2)(a)</p>
+      <ul><li>&quot;...y decision or on Standard Contractual Clauses. 5. How long we keep data (retention) Order data: 3 years after your last order. I...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev high">high</span><h4>Data subject rights (access, rectification, erasure, restriction, portability, objection)</h4></header>
+      <p class="ref">Art. 13(2)(b), Arts. 15-21</p>
+      <ul><li>All elements mentioned</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Persistent link to change cookie settings found</h4></header>
+      <p class="ref">GDPR Art. 7(3)</p>
+      <ul><li>Link/button outside the banner reopens consent settings</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Recipients or categories of recipients</h4></header>
+      <p class="ref">Art. 13(1)(e)</p>
+      <ul><li>&quot;...to provide optional fields has no consequence. 3. Recipients We share personal data with these processors and recipients: Stripe...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Transfers to third countries and safeguards</h4></header>
+      <p class="ref">Art. 13(1)(f), Chapter V</p>
+      <ul><li>&quot;...a (advertising, if you consent). 4. International transfers Some recipients are located outside the EEA, in the United States. T...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Right to withdraw consent at any time</h4></header>
+      <p class="ref">Art. 13(2)(c), Art. 7(3)</p>
+      <ul><li>&quot;...processing based on legitimate interests. You can withdraw your consent at any time via &quot;Cookie settings&quot; or the unsubscribe link, without af...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Right to lodge a complaint with a supervisory authority</h4></header>
+      <p class="ref">Art. 13(2)(d), Art. 77</p>
+      <ul><li>&quot;...swer within one month. You also have the right to lodge a complaint with a supervisory authority, such as the Irish Data Protection Commi...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev medium">medium</span><h4>Cookies and similar technologies explained</h4></header>
+      <p class="ref">ePrivacy Art. 5(3), GDPR Art. 13</p>
+      <ul><li>&quot;...s. You can withdraw your consent at any time via &quot;Cookie settings&quot; or the unsubscribe link, without affecting earlier processi...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev low">low</span><h4>Referrer-Policy restricts URL leakage</h4></header>
+      <p class="ref">Art. 25 data protection by design</p>
+      <ul><li>Referrer-Policy: strict-origin-when-cross-origin</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev low">low</span><h4>Contact details of the Data Protection Officer (where appointed)</h4></header>
+      <p class="ref">Art. 13(1)(b)</p>
+      <ul><li>&quot;...l data. Contact us at privacy@brewly.example. Our Data Protection Officer can be reached at dpo@brewly.example. 2. What we collect, why, and on...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev low">low</span><h4>Whether providing data is a statutory/contractual requirement</h4></header>
+      <p class="ref">Art. 13(2)(e)</p>
+      <ul><li>&quot;...preventing payment fraud (Art. 6(1)(f)). You are required to provide your name and address to place an order; if you do not, we will not b...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev low">low</span><h4>Automated decision-making / profiling</h4></header>
+      <p class="ref">Art. 13(2)(f), Art. 22</p>
+      <ul><li>&quot;...as the Irish Data Protection Commission (DPC). 7. Automated decision-making We do not use automated decision-making or profiling that prod...&quot;</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev info">info</span><h4>Cookie banner found</h4></header>
+      <p class="ref">GDPR Art. 4(11), Art. 7; ePrivacy Art. 5(3); EDPB Cookie Banner Taskforce Report (2023)</p>
+      <ul><li>Banner text: &quot;We use cookies for analytics and marketing only if you allow it. Read our cookie policy. Strictly necessary Analytics Marketing Reject all Customise Accept all&quot;</li><li>Controls: cookie policy | Reject all | Customise | Accept all</li></ul>
+      
+      
+    </article>
+    <article class="f pass">
+      <header><span class="badge pass">PASS</span><span class="sev info">info</span><h4>Date of last update</h4></header>
+      <p class="ref">Art. 12 (transparency, good practice)</p>
+      <ul><li>&quot;Privacy Policy Last updated: 1 December 2026 1. Who we are Brewly Coffee Ltd, 1 Example Street, D...&quot;</li></ul>
+      
+      
+    </article></details>
+<footer>Generated by gdpr-compliance-agent v1.0.0. This report is produced by an automated tool to help developers find likely compliance gaps. It is not legal advice; have a qualified privacy professional review your processing activities.</footer>
+</main></body></html>

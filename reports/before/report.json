@@ -1,0 +1,498 @@
+{
+  "tool": {
+    "name": "gdpr-compliance-agent",
+    "version": "1.0.0"
+  },
+  "target": "http://localhost:4173/before/",
+  "scannedAt": "2026-12-03T06:00:37.531Z",
+  "policyUrl": "http://localhost:4173/before/privacy.html",
+  "score": 29,
+  "grade": "F",
+  "summary": null,
+  "ai": null,
+  "counts": {
+    "fail": 10,
+    "warn": 15,
+    "pass": 5
+  },
+  "facts": {
+    "trackers": [
+      {
+        "name": "Google Fonts (remote)",
+        "category": "cdn-ip-transfer",
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+        "consentGated": false
+      },
+      {
+        "name": "Google Analytics",
+        "category": "analytics",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-DEMO123",
+        "consentGated": false
+      },
+      {
+        "name": "YouTube embed (non-privacy mode)",
+        "category": "embedded-content",
+        "url": "https://www.youtube.com/embed/DEMO_VIDEO_ID",
+        "consentGated": false
+      },
+      {
+        "name": "Google Analytics (inline gtag config)",
+        "category": "analytics",
+        "url": "(inline script)",
+        "consentGated": false
+      },
+      {
+        "name": "Meta Pixel (inline fbq init)",
+        "category": "advertising",
+        "url": "(inline script)",
+        "consentGated": false
+      }
+    ],
+    "cookies": [
+      {
+        "name": "sessionid",
+        "lifetimeDays": null,
+        "secure": false,
+        "httpOnly": false,
+        "sameSite": null,
+        "essential": true,
+        "provider": null
+      },
+      {
+        "name": "_ga",
+        "lifetimeDays": 730,
+        "secure": false,
+        "httpOnly": false,
+        "sameSite": null,
+        "essential": false,
+        "provider": "Google Analytics"
+      },
+      {
+        "name": "_fbp",
+        "lifetimeDays": 90,
+        "secure": false,
+        "httpOnly": false,
+        "sameSite": null,
+        "essential": false,
+        "provider": "Meta Pixel"
+      }
+    ],
+    "banner": {
+      "cmp": null,
+      "buttons": [
+        "Accept",
+        "×"
+      ],
+      "hasReject": false
+    }
+  },
+  "findings": [
+    {
+      "evidence": [
+        "_ga (Google Analytics) - set by server on first page load",
+        "_fbp (Meta Pixel) - set by server on first page load"
+      ],
+      "source": "rule",
+      "id": "cookies.pre-consent",
+      "category": "cookies",
+      "status": "fail",
+      "severity": "critical",
+      "title": "2 non-essential cookie(s) set before any consent",
+      "article": "ePrivacy Directive Art. 5(3); GDPR Art. 6(1)(a), Art. 7",
+      "recommendation": "Only strictly necessary cookies may be set before consent. Set analytics/marketing cookies only after the visitor clicks \"Accept\", and not at all after \"Reject\".",
+      "fix": "// Server: only set tracking cookies when the consent cookie allows it\nif (req.cookies.consent?.includes('analytics')) {\n  res.cookie('_ga', id, { maxAge: 395 * 864e5, secure: true, sameSite: 'lax' });\n}"
+    },
+    {
+      "evidence": [
+        "Google Analytics [analytics] via <script> https://www.googletagmanager.com/gtag/js?id=G-DEMO123",
+        "Google Analytics (inline gtag config) [analytics] via <script> (inline script)",
+        "Meta Pixel (inline fbq init) [advertising] via <script> (inline script)"
+      ],
+      "source": "rule",
+      "id": "trackers.pre-consent",
+      "category": "trackers",
+      "status": "fail",
+      "severity": "critical",
+      "title": "3 tracker(s) load before consent",
+      "article": "ePrivacy Directive Art. 5(3); GDPR Art. 6(1)(a), Art. 7; EDPB Guidelines 05/2020",
+      "recommendation": "Do not load analytics, advertising or session-recording scripts until the visitor has opted in. Mark them inert (type=\"text/plain\") and let your CMP activate them per category.",
+      "fix": "<!-- Before: runs immediately -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXX\"></script>\n\n<!-- After: inert until the CMP enables the \"analytics\" category -->\n<script type=\"text/plain\" data-category=\"analytics\"\n        data-src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXX\"></script>"
+    },
+    {
+      "evidence": [
+        "Buttons found: Accept | ×"
+      ],
+      "source": "rule",
+      "id": "consent.reject-button",
+      "category": "consent",
+      "status": "fail",
+      "severity": "high",
+      "title": "No \"Reject\" option on the first layer of the banner",
+      "article": "GDPR Art. 7(3), Recital 42; EDPB Cookie Banner Taskforce Report (2023) §3.1",
+      "recommendation": "Refusing must be as easy as accepting: put a \"Reject all\" button next to \"Accept all\", with the same size and prominence.",
+      "fix": "<button id=\"reject-all\">Reject all</button>\n<button id=\"accept-all\">Accept all</button>\n<button id=\"customize\">Customise</button>"
+    },
+    {
+      "evidence": [
+        "By continuing to browse the site you agree"
+      ],
+      "source": "rule",
+      "id": "consent.implied",
+      "category": "consent",
+      "status": "fail",
+      "severity": "high",
+      "title": "Banner relies on implied consent (\"by continuing to browse...\")",
+      "article": "GDPR Art. 4(11), Recital 32; CJEU C-673/17 Planet49",
+      "recommendation": "Consent needs a clear affirmative act. Scrolling or continuing to browse is not consent. Remove the wording and require a click on \"Accept\"."
+    },
+    {
+      "evidence": [
+        "checkbox \"analytics\" is checked by default",
+        "checkbox \"marketing\" is checked by default"
+      ],
+      "source": "rule",
+      "id": "consent.pre-ticked",
+      "category": "consent",
+      "status": "fail",
+      "severity": "high",
+      "title": "Pre-ticked consent checkboxes",
+      "article": "GDPR Recital 32; CJEU C-673/17 Planet49",
+      "recommendation": "Leave every non-essential category unticked by default.",
+      "fix": "<input type=\"checkbox\" name=\"analytics\"> <!-- no \"checked\" attribute -->"
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.controller-identity",
+      "category": "policy",
+      "status": "fail",
+      "severity": "high",
+      "title": "Missing: Identity and contact details of the controller",
+      "article": "Art. 13(1)(a)",
+      "recommendation": "State the legal name of the company acting as controller and give a postal address and an email address people can use."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.legal-basis",
+      "category": "policy",
+      "status": "fail",
+      "severity": "high",
+      "title": "Missing: Legal basis for each purpose",
+      "article": "Art. 13(1)(c), Art. 6(1)",
+      "recommendation": "Map every purpose to one Art. 6(1) basis (consent, contract, legal obligation, vital interests, public task, legitimate interests). Where you rely on legitimate interests, name the interest."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.retention",
+      "category": "policy",
+      "status": "fail",
+      "severity": "high",
+      "title": "Missing: Retention period or criteria",
+      "article": "Art. 13(2)(a)",
+      "recommendation": "Give concrete retention periods per data category (e.g. \"invoices: 10 years for tax law; analytics: 14 months\") or the criteria used to decide them."
+    },
+    {
+      "evidence": [
+        "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      ],
+      "source": "rule",
+      "id": "trackers.google-fonts",
+      "category": "trackers",
+      "status": "fail",
+      "severity": "medium",
+      "title": "Google Fonts loaded from Google servers",
+      "article": "Art. 6(1), Art. 44 transfers; LG München I, 3 O 17493/20 (2022)",
+      "recommendation": "The visitor's IP address is sent to Google without a legal basis. Self-host the font files instead.",
+      "fix": "/* Self-host: download the woff2 files and serve them yourself */\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"/fonts/inter.woff2\") format(\"woff2\");\n  font-display: swap;\n}"
+    },
+    {
+      "evidence": [
+        "https://www.youtube.com/embed/DEMO_VIDEO_ID"
+      ],
+      "source": "rule",
+      "id": "trackers.embeds",
+      "category": "trackers",
+      "status": "fail",
+      "severity": "medium",
+      "title": "Third-party embeds set tracking cookies on page load",
+      "article": "ePrivacy Directive Art. 5(3)",
+      "recommendation": "Use youtube-nocookie.com and a click-to-load placeholder so no request reaches YouTube until the visitor opts in.",
+      "fix": "<iframe src=\"https://www.youtube-nocookie.com/embed/VIDEO_ID\" loading=\"lazy\"></iframe>"
+    },
+    {
+      "evidence": [
+        "Not mentioned: rectification, restriction, portability, objection"
+      ],
+      "source": "rule",
+      "id": "policy.rights",
+      "category": "policy",
+      "status": "warn",
+      "severity": "high",
+      "title": "Data subject rights (access, rectification, erasure, restriction, portability, objection) - incomplete",
+      "article": "Art. 13(2)(b), Arts. 15-21",
+      "recommendation": "List every right in Arts. 15-21 by name and explain how to exercise it (e.g. a dedicated email address or self-service page) and the one-month response deadline."
+    },
+    {
+      "evidence": [
+        "_ga: 730 days"
+      ],
+      "source": "rule",
+      "id": "cookies.lifetime",
+      "category": "cookies",
+      "status": "warn",
+      "severity": "medium",
+      "title": "Cookies with a lifetime longer than 13 months",
+      "article": "Art. 5(1)(e) storage limitation; CNIL cookie guidelines",
+      "recommendation": "Limit cookie lifetime to 13 months at most and re-ask for consent when it expires."
+    },
+    {
+      "evidence": [
+        "Buttons: Accept | ×"
+      ],
+      "source": "rule",
+      "id": "consent.granular",
+      "category": "consent",
+      "status": "warn",
+      "severity": "medium",
+      "title": "No way to choose consent per purpose",
+      "article": "GDPR Art. 4(11) \"specific\", Recital 43; EDPB Guidelines 05/2020 §3.1.2",
+      "recommendation": "Offer a \"Customise\" / \"Settings\" layer where analytics, marketing and other purposes can be accepted separately."
+    },
+    {
+      "evidence": [
+        "No \"Cookie settings\" link outside the banner"
+      ],
+      "source": "rule",
+      "id": "consent.withdraw",
+      "category": "consent",
+      "status": "warn",
+      "severity": "medium",
+      "title": "No persistent way to withdraw consent",
+      "article": "GDPR Art. 7(3) - withdrawing must be as easy as giving consent",
+      "recommendation": "Add a \"Cookie settings\" link in the footer of every page that reopens the consent dialog.",
+      "fix": "<footer><a href=\"#\" onclick=\"openConsentSettings();return false;\">Cookie settings</a></footer>"
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.international-transfers",
+      "category": "policy",
+      "status": "warn",
+      "severity": "medium",
+      "title": "Missing: Transfers to third countries and safeguards",
+      "article": "Art. 13(1)(f), Chapter V",
+      "recommendation": "Say whether data leaves the EEA, to which countries, and on which safeguard (adequacy decision, EU-US Data Privacy Framework, Standard Contractual Clauses)."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.withdraw-consent",
+      "category": "policy",
+      "status": "warn",
+      "severity": "medium",
+      "title": "Missing: Right to withdraw consent at any time",
+      "article": "Art. 13(2)(c), Art. 7(3)",
+      "recommendation": "State that consent can be withdrawn at any time, as easily as it was given, and link to the cookie settings."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.complaint",
+      "category": "policy",
+      "status": "warn",
+      "severity": "medium",
+      "title": "Missing: Right to lodge a complaint with a supervisory authority",
+      "article": "Art. 13(2)(d), Art. 77",
+      "recommendation": "Tell people they can complain to a supervisory authority and name/link the lead authority."
+    },
+    {
+      "evidence": [
+        "Referrer-Policy header missing"
+      ],
+      "source": "rule",
+      "id": "transport.referrer-policy",
+      "category": "transport",
+      "status": "warn",
+      "severity": "low",
+      "title": "Referrer-Policy may leak full URLs to third parties",
+      "article": "Art. 5(1)(c) data minimisation, Art. 25 data protection by design",
+      "recommendation": "Full URLs (which can contain search terms, IDs or emails) are sent to every third-party resource. Restrict the referrer.",
+      "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+    },
+    {
+      "evidence": [
+        "sessionid: Secure=false, SameSite=unset, HttpOnly=false",
+        "_ga: Secure=false, SameSite=unset, HttpOnly=false",
+        "_fbp: Secure=false, SameSite=unset, HttpOnly=false"
+      ],
+      "source": "rule",
+      "id": "cookies.attributes",
+      "category": "cookies",
+      "status": "warn",
+      "severity": "low",
+      "title": "Cookies missing Secure or SameSite attributes",
+      "article": "Art. 32 - security of processing",
+      "recommendation": "Set Secure and SameSite on every cookie in production, and HttpOnly on session cookies.",
+      "fix": "Set-Cookie: session=...; Secure; HttpOnly; SameSite=Lax; Path=/"
+    },
+    {
+      "evidence": [
+        "No privacy/cookie link inside the banner"
+      ],
+      "source": "rule",
+      "id": "consent.informed",
+      "category": "consent",
+      "status": "warn",
+      "severity": "low",
+      "title": "Banner does not link to the privacy or cookie policy",
+      "article": "GDPR Art. 4(11) \"informed\", Art. 13",
+      "recommendation": "Link the privacy/cookie policy from the banner so consent is informed."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.dpo-contact",
+      "category": "policy",
+      "status": "warn",
+      "severity": "low",
+      "title": "Missing: Contact details of the Data Protection Officer (where appointed)",
+      "article": "Art. 13(1)(b)",
+      "recommendation": "If you have appointed a DPO (required under Art. 37 for public bodies and large-scale monitoring), publish their contact details. If not, say so to avoid ambiguity."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.statutory-requirement",
+      "category": "policy",
+      "status": "warn",
+      "severity": "low",
+      "title": "Missing: Whether providing data is a statutory/contractual requirement",
+      "article": "Art. 13(2)(e)",
+      "recommendation": "Explain which fields are mandatory and what happens if they are not provided."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.automated-decisions",
+      "category": "policy",
+      "status": "warn",
+      "severity": "low",
+      "title": "Missing: Automated decision-making / profiling",
+      "article": "Art. 13(2)(f), Art. 22",
+      "recommendation": "State whether you make solely automated decisions with legal or similar effects (or profile users), and if so the logic involved."
+    },
+    {
+      "evidence": [
+        "http://localhost:4173/before/"
+      ],
+      "source": "rule",
+      "id": "transport.https",
+      "category": "transport",
+      "status": "warn",
+      "severity": "info",
+      "title": "Scanned over plain HTTP (local target, HTTPS check skipped)",
+      "article": "Art. 32(1)(a) - security of processing",
+      "recommendation": "Make sure production is served over HTTPS only."
+    },
+    {
+      "evidence": [
+        "No matching wording found in the policy"
+      ],
+      "source": "rule",
+      "id": "policy.last-updated",
+      "category": "policy",
+      "status": "warn",
+      "severity": "info",
+      "title": "Missing: Date of last update",
+      "article": "Art. 12 (transparency, good practice)",
+      "recommendation": "Show a \"Last updated\" date so users can tell when the notice changed."
+    },
+    {
+      "evidence": [
+        "http://localhost:4173/before/privacy.html",
+        "113 words"
+      ],
+      "source": "rule",
+      "id": "policy.link",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Privacy policy is linked and reachable",
+      "article": "GDPR Art. 12(1)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...tion about how you use our website. How we use it We use your information to process orders, send you our newsletter and improve our services. Sha...\""
+      ],
+      "source": "rule",
+      "id": "policy.purposes",
+      "category": "policy",
+      "status": "pass",
+      "severity": "high",
+      "title": "Purposes of the processing",
+      "article": "Art. 13(1)(c)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...wsletter and improve our services. Sharing We may share your information with trusted partners who help us run our business. Cookies We use cookies...\""
+      ],
+      "source": "rule",
+      "id": "policy.recipients",
+      "category": "policy",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Recipients or categories of recipients",
+      "article": "Art. 13(1)(e)",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "\"...th trusted partners who help us run our business. Cookies We use cookies to make the website work and to understand our visito...\""
+      ],
+      "source": "rule",
+      "id": "policy.cookies-section",
+      "category": "policy",
+      "status": "pass",
+      "severity": "medium",
+      "title": "Cookies and similar technologies explained",
+      "article": "ePrivacy Art. 5(3), GDPR Art. 13",
+      "recommendation": ""
+    },
+    {
+      "evidence": [
+        "Banner text: \"This website uses cookies to improve your experience. By continuing to browse the site you agree to our use of cookies. Analytics Marketing Accept ×\"",
+        "Controls: Accept | ×"
+      ],
+      "source": "rule",
+      "id": "consent.banner",
+      "category": "consent",
+      "status": "pass",
+      "severity": "info",
+      "title": "Cookie banner found",
+      "article": "GDPR Art. 4(11), Art. 7; ePrivacy Art. 5(3); EDPB Cookie Banner Taskforce Report (2023)",
+      "recommendation": ""
+    }
+  ]
+}
